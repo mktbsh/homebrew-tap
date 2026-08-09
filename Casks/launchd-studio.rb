@@ -1,9 +1,9 @@
 cask "launchd-studio" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.0.7"
-  sha256 arm: "10ff5fc04e7e5c8ac595019374b5d11f0ee48330d4b9ef57da874f3219cd7899",
-         intel: "076e4b79a1c59a9cade6e3d70fbc553cdad0f240d2d410275e2f62877e5c02b8"
+  version "0.0.8"
+  sha256 arm: "e99369bbfcb4cac92f59b6e5232e719587c2ea69d1817279e34b092d1a3205b2",
+         intel: "0df0227dfd1b4c58457dcf002eb17b8f144370fb771f70b661e3df6185bd8866"
 
   url "https://github.com/mktbsh/launchd-studio/releases/download/v#{version}/launchd-studio-darwin-#{arch}.tar.gz"
   name "Launchd Studio"

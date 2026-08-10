@@ -4,20 +4,20 @@
 class Gyazoctl < Formula
   desc "Command-line client for the Gyazo API"
   homepage "https://github.com/mktbsh/gyazo-api-sdk"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/mktbsh/gyazo-api-sdk/releases/download/v0.1.0/gyazoctl-darwin-arm64.tar.gz"
-      sha256 "69b0d258be1a5d8523c630efcabf503cc35966356bd8cd9591e5b00ffb4b8a1c"
+      url "https://github.com/mktbsh/gyazo-api-sdk/releases/download/v0.1.1/gyazoctl-darwin-arm64.tar.gz"
+      sha256 "c58fda773036e209d715d7ca01034e944b3733c9ec37d6078f3ccd4baefc2ed1"
     end
 
     on_intel do
-      url "https://github.com/mktbsh/gyazo-api-sdk/releases/download/v0.1.0/gyazoctl-darwin-x64.tar.gz"
-      sha256 "790de89e2b6cd1e22d6e8950ebdf302cb75a59ad987534a3ef0a854cc5d7ba6b"
+      url "https://github.com/mktbsh/gyazo-api-sdk/releases/download/v0.1.1/gyazoctl-darwin-amd64.tar.gz"
+      sha256 "27e9e4c2a4baa266022add5061f64710da9a4e2df034bd59e29cd0d3355e6930"
     end
   end
 

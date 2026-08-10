@@ -17,60 +17,31 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Read latest release
-        id: release
+      - name: Install maltmill
+        run: brew install Songmu/tap/maltmill
+      - name: Update Formula
+        id: update
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          tag="$(gh api repos/mktbsh/gyazo-api-sdk/releases/latest --jq .tag_name)"
-          version="${tag#v}"
-          if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-            echo "Invalid release tag: $tag" >&2
-            exit 1
-          fi
-
-          release_dir="$RUNNER_TEMP/gyazoctl-release"
-          mkdir -p "$release_dir"
-          gh release download "$tag" \
-            --repo mktbsh/gyazo-api-sdk \
-            --pattern "gyazoctl-darwin-*.tar.gz*" \
-            --dir "$release_dir"
-          (
-            cd "$release_dir"
-            shasum -a 256 -c gyazoctl-darwin-arm64.tar.gz.sha256
-            shasum -a 256 -c gyazoctl-darwin-x64.tar.gz.sha256
-          )
-
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "arm64_sha256=$(awk '{print $1}' "$release_dir/gyazoctl-darwin-arm64.tar.gz.sha256")" >> "$GITHUB_OUTPUT"
-          echo "x64_sha256=$(awk '{print $1}' "$release_dir/gyazoctl-darwin-x64.tar.gz.sha256")" >> "$GITHUB_OUTPUT"
-      - name: Render Formula
-        id: render
-        run: |
-          ruby scripts/render-gyazoctl-formula.rb \
-            "${{ steps.release.outputs.version }}" \
-            "${{ steps.release.outputs.arm64_sha256 }}" \
-            "${{ steps.release.outputs.x64_sha256 }}" \
-            Formula/gyazoctl.rb
+          maltmill -w -asset '\.tar\.gz$' Formula/gyazoctl.rb
           if git diff --quiet -- Formula/gyazoctl.rb; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Audit and install Formula
-        if: steps.render.outputs.changed == 'true'
+        if: steps.update.outputs.changed == 'true'
         run: |
           brew tap mktbsh/tap "$GITHUB_WORKSPACE"
-          brew audit --formula --strict mktbsh/tap/gyazoctl
+          brew audit --formula --strict --except version mktbsh/tap/gyazoctl
           brew install --formula mktbsh/tap/gyazoctl
           brew test mktbsh/tap/gyazoctl
       - name: Commit Formula
-        if: steps.render.outputs.changed == 'true'
-        env:
-          VERSION: ${{ steps.release.outputs.version }}
+        if: steps.update.outputs.changed == 'true'
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git add Formula/gyazoctl.rb
-          git commit -m "gyazoctl $VERSION"
+          git commit -m "Update gyazoctl Formula"
           git push

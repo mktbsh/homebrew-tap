@@ -18,5 +18,5 @@ brew upgrade --cask launchd-studio
 ```
 
 Formulae are defined under `Formula/` and Casks under `Casks/`. The gyazoctl
-Formula is updated daily from the latest published GitHub Release. Homebrew
-owns updates for tools installed from this tap.
+Formula is updated daily from the latest published GitHub Release with
+maltmill. Homebrew owns updates for tools installed from this tap.
